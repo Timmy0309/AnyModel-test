@@ -1,0 +1,83 @@
+{
+    "started_utc": "2026-11-26T11:35:05.304060+00:00",
+    "mode": "direct",
+    "endpoint": "http://191.44.66.88:18081",
+    "payload_bytes": 4194304,
+    "phase_seconds_target": 5,
+    "idle_http_request_latency": {
+        "requests": 50,
+        "errors": 0,
+        "p50_ms": 106.7755,
+        "p95_ms": 113.115
+    },
+    "phases": [
+        {
+            "direction": "download",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T11:35:27.482432+00:00",
+            "elapsed_seconds": 15.077999999979511,
+            "bytes": 0,
+            "mbps": 0.0,
+            "requests": 1,
+            "errors": 1,
+            "loaded_http_request_latency": {
+                "requests": 15,
+                "errors": 0,
+                "p50_ms": 107.429,
+                "p95_ms": 129.881
+            }
+        },
+        {
+            "direction": "download",
+            "streams": 4,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T11:35:43.578644+00:00",
+            "elapsed_seconds": 15.094000000040978,
+            "bytes": 0,
+            "mbps": 0.0,
+            "requests": 4,
+            "errors": 4,
+            "loaded_http_request_latency": {
+                "requests": 15,
+                "errors": 0,
+                "p50_ms": 105.931,
+                "p95_ms": 118.369
+            }
+        },
+        {
+            "direction": "upload",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T11:35:59.648509+00:00",
+            "elapsed_seconds": 15.061999999976251,
+            "bytes": 0,
+            "mbps": 0.0,
+            "requests": 1,
+            "errors": 1,
+            "loaded_http_request_latency": {
+                "requests": 9,
+                "errors": 0,
+                "p50_ms": 107.119,
+                "p95_ms": 1123.7749999999999
+            }
+        },
+        {
+            "direction": "upload",
+            "streams": 4,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T11:36:15.758415+00:00",
+            "elapsed_seconds": 15.10899999999674,
+            "bytes": 0,
+            "mbps": 0.0,
+            "requests": 4,
+            "errors": 4,
+            "loaded_http_request_latency": {
+                "requests": 9,
+                "errors": 0,
+                "p50_ms": 107.268,
+                "p95_ms": 1122.628
+            }
+        }
+    ]
+}

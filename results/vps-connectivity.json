@@ -1,8 +1,8 @@
 {
-    "timestamp_utc": "2026-11-26T11:29:57.882218+00:00",
+    "timestamp_utc": "2026-11-26T11:37:43.181507+00:00",
     "scope": "functional check from client computer through purchased VPS",
     "client": "Xray 26.11.9 in a local Docker container",
-    "operator_and_external_vpn_state": "Moscow; operator/network type awaiting clarification; HAPP active with a verified Windows /32 route to the VPS through physical Wi-Fi",
+    "operator_and_external_vpn_state": "not yet documented; not a two-operator DPI experiment",
     "image": "ghcr.io/xtls/xray-core:26.11.9@sha256:9812e382e229e9ed63fd179bf1a4e3fe244c12ff3ae4fd8128745d79c87575ab",
     "tunnel_exit_ip": "191.44.66.88",
     "https_example_com_status": 200,
