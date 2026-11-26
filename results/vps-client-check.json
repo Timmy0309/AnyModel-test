@@ -1,0 +1,16 @@
+{
+    "observed_on": "2026-11-26",
+    "scope": "client computer to VPS with an additional VPN active",
+    "passed": false,
+    "observations": [
+        "The client reported REALITY: received real certificate (potential MITM or redirection)",
+        "HTTPS requests did not complete; curl reported TLS failure or timeout",
+        "Client and server UUID, short ID, SNI and public/private key pairing were checked without printing their values",
+        "Transferred client profile SHA-256 matched the server copy",
+        "Ordinary outbound HTTPS from the VPS succeeded",
+        "The client-to-server loopback check on the VPS succeeded"
+    ],
+    "direct_route_checked": false,
+    "dpi_attribution": "not established",
+    "personal_client_ip_included": false
+}

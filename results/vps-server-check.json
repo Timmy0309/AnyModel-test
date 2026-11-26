@@ -1,0 +1,8 @@
+{
+    "timestamp_utc": "2026-11-26T11:16:18.564807+00:00",
+    "scope": "VPS loopback client to server, not an ISP test",
+    "passed": true,
+    "curl_exit_code": 0,
+    "error": "",
+    "diagnostic_if_failed": ""
+}
