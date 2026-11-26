@@ -43,6 +43,10 @@ def main():
     payload = Path(args.upload_file).read_bytes()[:args.payload_bytes]
     if not payload or args.payload_bytes > 4194304 or args.payload_bytes < 1:
         parser.error("payload must contain 1..4194304 bytes")
+    if args.seconds < 1 or args.repeats < 1 or args.idle_requests < 1 or any(stream < 1 for stream in args.streams):
+        parser.error("duration, repeats, latency requests and streams must be positive")
+    if args.phase_byte_budget < 0 or 0 < args.phase_byte_budget < len(payload):
+        parser.error("phase byte budget must be zero or at least one payload")
     if args.phase_byte_budget and not args.keepalive:
         parser.error("byte budget requires --keepalive")
 

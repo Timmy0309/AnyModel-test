@@ -1,0 +1,16 @@
+{
+    "started_utc": "2026-11-26T12:30:02.889958+00:00",
+    "network": "Mobile MTS, Moscow; direct /32 to VPS",
+    "primary_egress_passed": true,
+    "reviewer_egress_passed": true,
+    "random_uuid_rejected": true,
+    "revoked_reviewer_rejected": true,
+    "primary_after_revocation_passed": true,
+    "replacement_reviewer_passed": true,
+    "actual_reboot_confirmed": true,
+    "docker_enabled": true,
+    "xray_running_after_reboot": true,
+    "primary_after_reboot_passed": true,
+    "reviewer_after_reboot_passed": true,
+    "finished_utc": "2026-11-26T12:31:15.112059+00:00"
+}

@@ -1,0 +1,13 @@
+{
+    "checked_on": "2026-11-26",
+    "unit_tests_passed": 13,
+    "endpoint_keepalive_requests_passed": 10,
+    "local_download_4_mib_passed": true,
+    "local_upload_4_mib_passed": true,
+    "byte_budget_phases_checked": 4,
+    "byte_budget_per_phase": 262144,
+    "byte_budget_exact_in_all_phases": true,
+    "bash_syntax_bootstrap_and_deploy_passed": true,
+    "git_diff_whitespace_check_passed": true,
+    "scope": "Local automatic validation; field acceptance and benchmarks are separate files"
+}

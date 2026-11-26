@@ -1,0 +1,76 @@
+{
+    "started_utc": "2026-11-26T12:22:59.080457+00:00",
+    "mode": "direct",
+    "endpoint": "https://191.44.66.88:80",
+    "connection_reuse": true,
+    "complete": true,
+    "payload_bytes": 262144,
+    "phase_seconds_target": 10,
+    "phase_byte_budget": 12582912,
+    "idle_http_request_latency": {
+        "requests": 50,
+        "errors": 6,
+        "p50_ms": 217.99999999348074,
+        "p95_ms": 547.0000000204891
+    },
+    "phases": [
+        {
+            "direction": "download",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T12:23:12.164152+00:00",
+            "elapsed_seconds": 13.077999999979511,
+            "bytes": 0,
+            "mbps": 0.0,
+            "start_utc": "2026-11-26T12:22:59.086152+00:00",
+            "requests": 1,
+            "errors": 1,
+            "failures": [
+                {
+                    "ok": false,
+                    "diagnostic": "TimeoutError",
+                    "stage": "response_body",
+                    "partial_download_bytes": 16384
+                }
+            ],
+            "loaded_http_request_latency": {
+                "requests": 8,
+                "errors": 1,
+                "p50_ms": 172.0000000204891,
+                "p95_ms": 452.9999999795109
+            }
+        },
+        {
+            "direction": "upload",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T12:23:26.330730+00:00",
+            "elapsed_seconds": 13.15600000001723,
+            "bytes": 0,
+            "mbps": 0.0,
+            "start_utc": "2026-11-26T12:23:13.174731+00:00",
+            "requests": 1,
+            "errors": 1,
+            "failures": [
+                {
+                    "ok": false,
+                    "diagnostic": "TimeoutError",
+                    "stage": "send_request",
+                    "partial_download_bytes": 0
+                }
+            ],
+            "loaded_http_request_latency": {
+                "requests": 8,
+                "errors": 1,
+                "p50_ms": 187.99999996554106,
+                "p95_ms": 420.99999997299165
+            }
+        }
+    ],
+    "network": "Mobile MTS, Moscow; phone Wi-Fi tethering; operator reported by user",
+    "client": "Python standard-library HTTPS client, direct control without Xray",
+    "flow": "not applicable to direct control",
+    "tls_target": "www.microsoft.com",
+    "route": "Physical Wi-Fi /32 to VPS; HAPP active for other destinations",
+    "measurement_limit": "Short data-budget-limited phases; not a sustained capacity test"
+}

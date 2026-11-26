@@ -1,0 +1,53 @@
+{
+    "started_utc": "2026-11-26T12:18:48.124177+00:00",
+    "mode": "socks",
+    "endpoint": "https://191.44.66.88:80",
+    "connection_reuse": true,
+    "complete": true,
+    "payload_bytes": 4194304,
+    "phase_seconds_target": 3,
+    "idle_http_request_latency": {
+        "requests": 3,
+        "errors": 0,
+        "p50_ms": 62.999999965541065,
+        "p95_ms": 342.99999999348074
+    },
+    "phases": [
+        {
+            "direction": "download",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T12:18:51.961193+00:00",
+            "elapsed_seconds": 3.8280000000377186,
+            "bytes": 12582912,
+            "mbps": 26.296576802248726,
+            "requests": 3,
+            "errors": 0,
+            "failures": [],
+            "loaded_http_request_latency": {
+                "requests": 11,
+                "errors": 0,
+                "p50_ms": 62.000000034458935,
+                "p95_ms": 281.00000001722947
+            }
+        },
+        {
+            "direction": "upload",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T12:18:56.363790+00:00",
+            "elapsed_seconds": 3.3910000000032596,
+            "bytes": 29360128,
+            "mbps": 69.2660053081021,
+            "requests": 7,
+            "errors": 0,
+            "failures": [],
+            "loaded_http_request_latency": {
+                "requests": 8,
+                "errors": 0,
+                "p50_ms": 195.50000000162981,
+                "p95_ms": 266.00000000325963
+            }
+        }
+    ]
+}

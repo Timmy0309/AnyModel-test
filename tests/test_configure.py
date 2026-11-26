@@ -94,6 +94,21 @@ class ConfigurationTests(unittest.TestCase):
         self.assertIn("169.254.0.0/16", rule["ip"])
         self.assertEqual(rule["outboundTag"], "blocked")
 
+    def test_regeneration_preserves_reviewer_uuid(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            credentials = dict(self.credentials, additional_clients={"reviewer": "fb96c92c-2bbc-4e32-a175-f6b745dc00ed"})
+            configure.write_private(root / ".private/identity.json", configure.json_text(credentials))
+            (root / "config").mkdir()
+            (root / "config/versions.json").write_text('{"xray_image":"unused"}')
+            args = argparse.Namespace(address="203.0.113.10", sni="example.com", port=443,
+                                      socks_port=1080, listen_address="127.0.0.1", flow="vision")
+            configure.configure(root, args)
+            configure.configure(root, args)
+            server = json.loads((root / ".private/server.json").read_text())
+            identifiers = [client["id"] for client in server["inbounds"][0]["settings"]["clients"]]
+            self.assertEqual(identifiers, [credentials["uuid"], credentials["additional_clients"]["reviewer"]])
+
 
 if __name__ == "__main__":
     unittest.main()

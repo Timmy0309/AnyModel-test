@@ -1,0 +1,82 @@
+[
+    {
+        "timestamp_utc": "2026-11-26T12:18:41.085075+00:00",
+        "memory_bytes": 9052160,
+        "cpu_percent_one_core": null
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:42.085832+00:00",
+        "memory_bytes": 9052160,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:43.086422+00:00",
+        "memory_bytes": 9052160,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:44.087088+00:00",
+        "memory_bytes": 9134080,
+        "cpu_percent_one_core": 0.6353766536184149
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:45.087682+00:00",
+        "memory_bytes": 13934592,
+        "cpu_percent_one_core": 0.6661037295627301
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:46.088837+00:00",
+        "memory_bytes": 9220096,
+        "cpu_percent_one_core": 0.08200537449034973
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:47.089837+00:00",
+        "memory_bytes": 12996608,
+        "cpu_percent_one_core": 2.3190107259489547
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:48.090451+00:00",
+        "memory_bytes": 12742656,
+        "cpu_percent_one_core": 0.2658333360559194
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:49.091414+00:00",
+        "memory_bytes": 11849728,
+        "cpu_percent_one_core": 0.6847424815097456
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:50.092192+00:00",
+        "memory_bytes": 11509760,
+        "cpu_percent_one_core": 0.4339611154254504
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:51.093267+00:00",
+        "memory_bytes": 10407936,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:52.094165+00:00",
+        "memory_bytes": 10616832,
+        "cpu_percent_one_core": 4.236795061461299
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:53.095423+00:00",
+        "memory_bytes": 9244672,
+        "cpu_percent_one_core": 13.85637339632739
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:54.096139+00:00",
+        "memory_bytes": 9240576,
+        "cpu_percent_one_core": 13.544076395826012
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:55.097281+00:00",
+        "memory_bytes": 9179136,
+        "cpu_percent_one_core": 9.616024917855638
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:18:56.098711+00:00",
+        "memory_bytes": 9187328,
+        "cpu_percent_one_core": 0.032952731613199
+    }
+]
