@@ -17,8 +17,19 @@ def main():
     args = parser.parse_args()
     token = Path(args.token_file).read_text().strip()
     block = secrets.token_bytes(65536)
+    context = None
+    if args.cert:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(args.cert, args.key)
 
     class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def setup(self):
+            self.request.settimeout(15)
+            if context:
+                self.request = context.wrap_socket(self.request, server_side=True)
+            super().setup()
         def log_message(self, *args):
             pass
 
@@ -56,10 +67,6 @@ def main():
             self.end_headers()
 
     server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
-    if args.cert:
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        context.load_cert_chain(args.cert, args.key)
-        server.socket = context.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print("READY", flush=True)
     sys.stdin.buffer.read()

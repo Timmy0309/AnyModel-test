@@ -1,0 +1,24 @@
+{
+    "date": "2026-11-26",
+    "scope": "controlled endpoint and tunnel checks; not a completed load benchmark",
+    "vps_direct_https": {
+        "http_status": 200,
+        "download_bytes": 4194304,
+        "download_seconds": 0.022363
+    },
+    "vps_local_vless_client": {
+        "http_status": 200,
+        "download_bytes": 4194304,
+        "download_seconds": 0.065694,
+        "temporary_client_profile_permission_issue_corrected": true
+    },
+    "laptop_observation": "Some requests completed REALITY and TLS; others stalled during connection to VPS TCP/443. Bulk series did not complete successfully.",
+    "experiments": [
+        "Plain HTTP and self-signed HTTPS endpoint",
+        "Endpoint ports 18081 and 80",
+        "Fresh curl connections and persistent Python HTTP connections",
+        "Temporary client TCP MSS limited to 1200; successful bulk transfer not established"
+    ],
+    "cause": "not established; alternate access network test pending",
+    "dpi_attribution": "not established"
+}
