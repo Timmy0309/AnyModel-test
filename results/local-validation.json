@@ -1,0 +1,9 @@
+{
+    "timestamp_utc": "2026-11-26T10:17:30.428517+00:00",
+    "scope": "local Docker integration, not a field measurement from Russia",
+    "image": "ghcr.io/xtls/xray-core:26.11.9@sha256:9812e382e229e9ed63fd179bf1a4e3fe244c12ff3ae4fd8128745d79c87575ab",
+    "checks": {
+        "https_through_tunnel": "passed",
+        "invalid_uuid_rejected_with_valid_control": "passed"
+    }
+}

@@ -1,0 +1,38 @@
+name: anymodel-access
+
+services:
+    xray:
+        image: ${XRAY_IMAGE:?Run scripts/configure.py first}
+        command: ["run", "-config", "/etc/xray/config.json"]
+        user: "65532:65532"
+        restart: unless-stopped
+        read_only: true
+        cap_drop:
+            - ALL
+        security_opt:
+            - no-new-privileges:true
+        sysctls:
+            net.ipv4.ip_unprivileged_port_start: "0"
+        pids_limit: 128
+        mem_limit: 256m
+        ulimits:
+            nofile:
+                soft: 65536
+                hard: 65536
+        ports:
+            - "${LISTEN_ADDRESS:-0.0.0.0}:${PUBLIC_PORT:-443}:443/tcp"
+        volumes:
+            -
+                type: bind
+                source: ./.private/server.json
+                target: /etc/xray/config.json
+                read_only: true
+                bind:
+                    create_host_path: false
+        tmpfs:
+            - /tmp:size=16m,mode=1777
+        logging:
+            driver: json-file
+            options:
+                max-size: "10m"
+                max-file: "3"

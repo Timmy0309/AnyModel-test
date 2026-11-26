@@ -1,0 +1,6 @@
+{
+    "xray_version": "26.11.9",
+    "xray_image": "ghcr.io/xtls/xray-core:26.11.9@sha256:9812e382e229e9ed63fd179bf1a4e3fe244c12ff3ae4fd8128745d79c87575ab",
+    "checked_on": "2026-11-26",
+    "source": "https://github.com/XTLS/Xray-core/pkgs/container/xray-core"
+}

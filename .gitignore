@@ -1,0 +1,24 @@
+# Credentials and generated configurations
+/.private/
+/AGENTS.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Measurements may contain addresses and identifying metadata.
+# Commit reviewed, sanitized measurements separately.
+/results/raw/
+
+# Local runtimes and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
