@@ -7,6 +7,7 @@ import sys
 import ssl
 import threading
 import time
+from urllib.parse import parse_qs, urlsplit
 
 
 def main():
@@ -36,10 +37,15 @@ def main():
             pass
 
         def do_GET(self):
+            print("GET " + self.path, flush=True)
             if not secrets.compare_digest(self.headers.get("Authorization", ""), "Bearer " + token):
                 self.send_error(403)
                 return
-            size = 4 * 1024 * 1024 if self.path == "/download" else 1
+            parsed = urlsplit(self.path)
+            size = int(parse_qs(parsed.query).get("bytes", [4194304])[0]) if parsed.path == "/download" else 1
+            if not 0 < size <= 4194304:
+                self.send_error(400)
+                return
             self.send_response(200)
             self.send_header("Content-Length", str(size))
             self.end_headers()
@@ -48,10 +54,12 @@ def main():
                     data = block[:min(size, len(block))]
                     self.wfile.write(data)
                     size -= len(data)
+                print("GET completed " + self.path, flush=True)
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
         def do_POST(self):
+            print("POST started", flush=True)
             if not secrets.compare_digest(self.headers.get("Authorization", ""), "Bearer " + token):
                 self.send_error(403)
                 return
@@ -67,8 +75,12 @@ def main():
             self.send_response(200)
             self.send_header("Content-Length", "0")
             self.end_headers()
+            print("POST completed", flush=True)
 
-    server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
+    class Server(ThreadingHTTPServer):
+        request_queue_size = 128
+
+    server = Server(("0.0.0.0", args.port), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print("READY", flush=True)
     if args.duration:

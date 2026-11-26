@@ -13,14 +13,14 @@ sudo bash scripts/bootstrap-ubuntu.sh
 sudo bash scripts/deploy.sh --address VPS_IPV4 --sni CHECKED_TARGET_HOST
 ```
 
-`VPS_IPV4` заменить адресом VPS, `CHECKED_TARGET_HOST` — проверенным TLS target. Домен для самого VPS не требуется. Target `ubuntu.com` прошёл проверку с используемого VPS: TLS 1.3, ALPN h2, сертификат соответствует имени. Проверка с других серверов и клиентских сетей выполняется заново.
+`VPS_IPV4` заменить адресом VPS, `CHECKED_TARGET_HOST` — проверенным TLS target. Домен для самого VPS не требуется. Для итоговой конфигурации проверен `www.microsoft.com`: TLS 1.3, ALPN h2, сертификат соответствует имени, объёмная передача через REALITY/Vision успешна. Target выбирается заново при переносе на другой VPS; [ограничения выбора](docs/decisions/0001-stack.md).
 
 После bootstrap, до deploy, проверить target:
 
 ```bash
 TASK_IMAGE=$(python3 -c 'import json; print(json.load(open("config/versions.json"))["xray_image"])')
-sudo docker run --rm "$TASK_IMAGE" tls ping ubuntu.com
-openssl s_client -connect ubuntu.com:443 -servername ubuntu.com -tls1_3 -verify_return_error -verify_hostname ubuntu.com -alpn h2,http/1.1 </dev/null
+sudo docker run --rm "$TASK_IMAGE" tls ping www.microsoft.com
+openssl s_client -connect www.microsoft.com:443 -servername www.microsoft.com -tls1_3 -verify_return_error -verify_hostname www.microsoft.com -alpn h2,http/1.1 </dev/null
 ```
 
 Ожидаются успешный TLS handshake, сертификат для выбранного имени и подходящий ALPN. Проверка target не заменяет клиентское подключение через туннель.
@@ -48,6 +48,28 @@ curl --proxy socks5h://127.0.0.1:1080 --noproxy "" --max-time 20 https://example
 ```
 
 Один запрос служит функциональной проверкой. Нагрузочные прогоны выполняются на контролируемом endpoint по [методике](docs/benchmark-plan.md).
+
+### Отдельный доступ проверяющих
+
+На VPS после обычного deploy:
+
+```bash
+sudo python3 scripts/manage_client.py create reviewer
+sudo docker compose run --rm --no-deps xray run -test -config /etc/xray/config.json
+sudo docker compose up -d --force-recreate xray
+```
+
+Передать только `.private/clients/reviewer.txt` (VLESS-строка) или `reviewer.json`. Повторный `create reviewer` сохраняет UUID. Основной UUID, ключ REALITY и прочие клиенты не меняются. Последующие deploy сохраняют дополнительные UUID в `identity.json`.
+
+Для отзыва после проверки:
+
+```bash
+sudo python3 scripts/manage_client.py revoke reviewer
+sudo docker compose run --rm --no-deps xray run -test -config /etc/xray/config.json
+sudo docker compose up -d --force-recreate xray
+```
+
+Отзыв применяется после пересоздания контейнера; сохранённые у получателя копии профиля перестают давать доступ. Изменение конфигурации перезапускает активные соединения. Опция генератора `--flow none` предназначена для отдельного диагностического сравнения; итоговый стек использует Vision по умолчанию.
 
 ## Эксплуатация и ограничения
 

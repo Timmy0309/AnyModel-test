@@ -27,6 +27,8 @@ def main():
     parser.add_argument("--insecure", action="store_true", help="Only for a controlled self-signed test endpoint")
     parser.add_argument("--keepalive", action="store_true")
     parser.add_argument("--idle-requests", type=int, default=50)
+    parser.add_argument("--payload-bytes", type=int, default=4194304)
+    parser.add_argument("--phase-byte-budget", type=int, default=0)
     args = parser.parse_args()
     token = Path(args.token_file).read_text().strip()
     # Authentication is passed via stdin, not a process command line.
@@ -38,7 +40,11 @@ def main():
         base.append("--insecure")
     local = threading.local()
     target = urlsplit(args.endpoint)
-    payload = Path(args.upload_file).read_bytes()
+    payload = Path(args.upload_file).read_bytes()[:args.payload_bytes]
+    if not payload or args.payload_bytes > 4194304 or args.payload_bytes < 1:
+        parser.error("payload must contain 1..4194304 bytes")
+    if args.phase_byte_budget and not args.keepalive:
+        parser.error("byte budget requires --keepalive")
 
     def receive(sock, length):
         value = b""
@@ -52,6 +58,7 @@ def main():
     def persistent(kind):
         started = time.monotonic()
         size = 0
+        stage = "connect"
         try:
             if not getattr(local, "connection", None):
                 port = target.port or (443 if target.scheme == "https" else 80)
@@ -73,16 +80,21 @@ def main():
                 else:
                     sock = socket.create_connection((target.hostname, port), timeout=10)
                 if target.scheme == "https":
+                    stage = "tls"
                     context = ssl._create_unverified_context() if args.insecure else ssl.create_default_context()
                     sock = context.wrap_socket(sock, server_hostname=target.hostname)
                 connection = http.client.HTTPConnection(target.hostname, port, timeout=10)
                 connection.sock = sock
                 local.connection = connection
             connection = local.connection
-            connection.request("POST" if kind == "upload" else "GET", "/" + kind,
+            stage = "send_request"
+            path = "/download?bytes=" + str(len(payload)) if kind == "download" else "/" + kind
+            connection.request("POST" if kind == "upload" else "GET", path,
                                body=payload if kind == "upload" else None,
                                headers={"Authorization": "Bearer " + token})
+            stage = "response_headers"
             response = connection.getresponse()
+            stage = "response_body"
             size = 0
             while chunk := response.read1(65536):
                 size += len(chunk)
@@ -94,7 +106,7 @@ def main():
             if getattr(local, "connection", None):
                 local.connection.close()
                 local.connection = None
-            return {"ok": False, "diagnostic": type(error).__name__, "partial_download_bytes": size}
+            return {"ok": False, "diagnostic": type(error).__name__, "stage": stage, "partial_download_bytes": size}
 
     def request(kind):
         if args.keepalive:
@@ -123,23 +135,33 @@ def main():
                "mode": "socks" if args.proxy else "direct", "endpoint": args.endpoint,
                "connection_reuse": args.keepalive,
                "complete": False,
-               "payload_bytes": 4194304, "phase_seconds_target": args.seconds,
+               "payload_bytes": len(payload), "phase_seconds_target": args.seconds,
+               "phase_byte_budget": args.phase_byte_budget,
                "idle_http_request_latency": latency(idle), "phases": []}
     for kind in ("download", "upload"):
         for streams in args.streams:
             for repeat in range(args.repeats):
                 start = time.monotonic()
                 deadline = start + args.seconds
+                budget_lock = threading.Lock()
+                remaining = args.phase_byte_budget
+                phase_done = threading.Event()
 
                 def worker():
+                    nonlocal remaining
                     values = []
                     while time.monotonic() < deadline:
+                        if args.phase_byte_budget:
+                            with budget_lock:
+                                if remaining < len(payload):
+                                    break
+                                remaining -= len(payload)
                         values.append(request(kind))
                     return values
 
                 def probe():
                     values = []
-                    while time.monotonic() < deadline:
+                    while time.monotonic() < deadline and not phase_done.is_set():
                         values.append(request("ping"))
                         time.sleep(.2)
                     return values
@@ -148,12 +170,14 @@ def main():
                     probes = pool.submit(probe)
                     jobs = [pool.submit(worker) for _ in range(streams)]
                     transfers = [value for job in jobs for value in job.result()]
+                    phase_done.set()
                     loaded_latency = probes.result()
                 elapsed = time.monotonic() - start
                 total = sum(v[kind] for v in transfers if v["ok"])
                 phase = {"direction": kind, "streams": streams, "repeat": repeat + 1,
                          "finished_utc": datetime.now(timezone.utc).isoformat(),
                          "elapsed_seconds": elapsed, "bytes": total, "mbps": total * 8 / elapsed / 1e6,
+                         "start_utc": datetime.fromtimestamp(time.time() - elapsed, timezone.utc).isoformat(),
                          "requests": len(transfers), "errors": sum(not v["ok"] for v in transfers),
                          "failures": [v for v in transfers if not v["ok"]],
                          "loaded_http_request_latency": latency(loaded_latency)}

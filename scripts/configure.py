@@ -89,6 +89,10 @@ def identity(root, image):
         for field in ("private_key", "public_key"):
             if not re.fullmatch(r"[A-Za-z0-9_-]{43}", value[field]):
                 raise ValueError("Invalid stored key; refusing to rotate credentials automatically")
+        for name, identifier in value.get("additional_clients", {}).items():
+            if not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", name):
+                raise ValueError("Invalid stored client name")
+            uuid.UUID(identifier)
         return value
     result = subprocess.run(
         ["docker", "run", "--rm", "--network", "none", image, "x25519"],
@@ -105,7 +109,7 @@ def identity(root, image):
     return value
 
 
-def server_config(credentials, sni):
+def server_config(credentials, sni, flow=FLOW):
     return {
         "log": {"loglevel": "warning", "access": "none"},
         "inbounds": [{
@@ -114,7 +118,8 @@ def server_config(credentials, sni):
             "port": 443,
             "protocol": "vless",
             "settings": {
-                "clients": [{"id": credentials["uuid"], "flow": FLOW}],
+                "clients": [{"id": value, **({"flow": flow} if flow else {})} for value in
+                            [credentials["uuid"], *credentials.get("additional_clients", {}).values()]],
                 "decryption": "none",
             },
             "streamSettings": {
@@ -140,7 +145,7 @@ def server_config(credentials, sni):
     }
 
 
-def client_config(credentials, address, sni, public_port, socks_port):
+def client_config(credentials, address, sni, public_port, socks_port, flow=FLOW):
     return {
         "log": {"loglevel": "warning", "access": "none"},
         "inbounds": [{
@@ -151,7 +156,7 @@ def client_config(credentials, address, sni, public_port, socks_port):
             "protocol": "vless",
             "settings": {"vnext": [{
                 "address": address, "port": public_port,
-                "users": [{"id": credentials["uuid"], "encryption": "none", "flow": FLOW}],
+                "users": [{"id": credentials["uuid"], "encryption": "none", **({"flow": flow} if flow else {})}],
             }]},
             "streamSettings": {
                 "network": "raw", "security": "reality",
@@ -164,10 +169,10 @@ def client_config(credentials, address, sni, public_port, socks_port):
     }
 
 
-def client_uri(credentials, address, sni, public_port):
+def client_uri(credentials, address, sni, public_port, flow=FLOW):
     authority = f"[{address}]" if ":" in address else address
     query = urlencode({
-        "encryption": "none", "security": "reality", "type": "tcp", "flow": FLOW,
+        "encryption": "none", "security": "reality", "type": "tcp", **({"flow": flow} if flow else {}),
         "sni": sni, "fp": "chrome", "pbk": credentials["public_key"], "sid": credentials["short_id"],
     })
     return f"vless://{credentials['uuid']}@{authority}:{public_port}?{query}#{quote('AnyModel-test')}\n"
@@ -180,11 +185,12 @@ def configure(root, args):
     directory = root / ".private"
     # Docker mounts the file itself. Host access is protected by the 0700 parent;
     # 0644 permits the unprivileged container UID 65532 to read the mounted file.
-    write_private(directory / "server.json", json_text(server_config(credentials, args.sni)), mode=0o644)
+    flow = FLOW if getattr(args, "flow", "vision") == "vision" else ""
+    write_private(directory / "server.json", json_text(server_config(credentials, args.sni, flow)), mode=0o644)
     write_private(directory / "client.json", json_text(client_config(
-        credentials, args.address, args.sni, args.port, args.socks_port,
+        credentials, args.address, args.sni, args.port, args.socks_port, flow,
     )))
-    write_private(directory / "client-uri.txt", client_uri(credentials, args.address, args.sni, args.port))
+    write_private(directory / "client-uri.txt", client_uri(credentials, args.address, args.sni, args.port, flow))
     write_private(root / ".env", (
         f"XRAY_IMAGE={image}\nLISTEN_ADDRESS={args.listen_address}\nPUBLIC_PORT={args.port}\n"
     ))
@@ -196,6 +202,7 @@ def main():
     parser.add_argument("--sni", type=host, required=True, help="Previously checked TLS target hostname")
     parser.add_argument("--port", type=port, default=443)
     parser.add_argument("--socks-port", type=port, default=1080)
+    parser.add_argument("--flow", choices=("vision", "none"), default="vision")
     parser.add_argument("--listen-address", type=ipaddress.ip_address, default=ipaddress.ip_address("0.0.0.0"))
     args = parser.parse_args()
     try:
