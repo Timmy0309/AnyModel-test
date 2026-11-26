@@ -1,0 +1,147 @@
+[
+    {
+        "timestamp_utc": "2026-11-26T12:07:58.802287+00:00",
+        "memory_bytes": 21221376,
+        "cpu_percent_one_core": null
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:07:59.803377+00:00",
+        "memory_bytes": 21221376,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:00.804042+00:00",
+        "memory_bytes": 21221376,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:01.804624+00:00",
+        "memory_bytes": 21241856,
+        "cpu_percent_one_core": 0.6185535871050112
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:02.805245+00:00",
+        "memory_bytes": 21291008,
+        "cpu_percent_one_core": 0.5282604621723445
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:03.805951+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.22913830488901016
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:04.806981+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:05.807796+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:06.808548+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:07.809447+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:08.810224+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:09.811597+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:10.812252+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:11.812810+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:12.813372+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:13.813919+00:00",
+        "memory_bytes": 21303296,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:14.814805+00:00",
+        "memory_bytes": 21438464,
+        "cpu_percent_one_core": 1.1549767402723385
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:15.815378+00:00",
+        "memory_bytes": 21434368,
+        "cpu_percent_one_core": 0.08385199590625171
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:16.816034+00:00",
+        "memory_bytes": 21434368,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:17.816582+00:00",
+        "memory_bytes": 21434368,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:18.817225+00:00",
+        "memory_bytes": 21438464,
+        "cpu_percent_one_core": 0.01758870068450143
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:19.818271+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.05394348950164416
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:20.818854+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:21.819775+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:22.820465+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:23.821100+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:24.822292+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:25.822953+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    },
+    {
+        "timestamp_utc": "2026-11-26T12:08:26.823649+00:00",
+        "memory_bytes": 21430272,
+        "cpu_percent_one_core": 0.0
+    }
+]

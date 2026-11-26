@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--streams", type=int, nargs="+", default=[1, 4, 16])
     parser.add_argument("--insecure", action="store_true", help="Only for a controlled self-signed test endpoint")
     parser.add_argument("--keepalive", action="store_true")
+    parser.add_argument("--idle-requests", type=int, default=50)
     args = parser.parse_args()
     token = Path(args.token_file).read_text().strip()
     # Authentication is passed via stdin, not a process command line.
@@ -50,6 +51,7 @@ def main():
 
     def persistent(kind):
         started = time.monotonic()
+        size = 0
         try:
             if not getattr(local, "connection", None):
                 port = target.port or (443 if target.scheme == "https" else 80)
@@ -64,10 +66,10 @@ def main():
                     reply = receive(sock, 4)
                     if reply[1] != 0:
                         raise ConnectionError("SOCKS destination rejected")
-                    size = {1: 4, 4: 16}.get(reply[3])
-                    if size is None:
-                        size = receive(sock, 1)[0]
-                    receive(sock, size + 2)
+                    reply_size = {1: 4, 4: 16}.get(reply[3])
+                    if reply_size is None:
+                        reply_size = receive(sock, 1)[0]
+                    receive(sock, reply_size + 2)
                 else:
                     sock = socket.create_connection((target.hostname, port), timeout=10)
                 if target.scheme == "https":
@@ -82,7 +84,7 @@ def main():
                                headers={"Authorization": "Bearer " + token})
             response = connection.getresponse()
             size = 0
-            while chunk := response.read(65536):
+            while chunk := response.read1(65536):
                 size += len(chunk)
             if response.status != 200:
                 raise ConnectionError("HTTP status " + str(response.status))
@@ -92,7 +94,7 @@ def main():
             if getattr(local, "connection", None):
                 local.connection.close()
                 local.connection = None
-            return {"ok": False, "diagnostic": type(error).__name__}
+            return {"ok": False, "diagnostic": type(error).__name__, "partial_download_bytes": size}
 
     def request(kind):
         if args.keepalive:
@@ -113,7 +115,7 @@ def main():
                 "p95_ms": successful[min(len(successful) - 1, int(len(successful) * .95))] if successful else None}
 
     idle = []
-    for _ in range(50):
+    for _ in range(args.idle_requests):
         idle.append(request("ping"))
         if len(idle) >= 3 and all(not value["ok"] for value in idle[-3:]):
             raise RuntimeError("Endpoint latency checks failed: " + repr(idle[-1]))
@@ -153,6 +155,7 @@ def main():
                          "finished_utc": datetime.now(timezone.utc).isoformat(),
                          "elapsed_seconds": elapsed, "bytes": total, "mbps": total * 8 / elapsed / 1e6,
                          "requests": len(transfers), "errors": sum(not v["ok"] for v in transfers),
+                         "failures": [v for v in transfers if not v["ok"]],
                          "loaded_http_request_latency": latency(loaded_latency)}
                 results["phases"].append(phase)
                 Path(args.output).write_text(json.dumps(results, indent=4) + "\n", encoding="utf-8")

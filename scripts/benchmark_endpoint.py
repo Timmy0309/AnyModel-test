@@ -6,6 +6,7 @@ import secrets
 import sys
 import ssl
 import threading
+import time
 
 
 def main():
@@ -14,6 +15,7 @@ def main():
     parser.add_argument("--port", type=int, default=18081)
     parser.add_argument("--cert")
     parser.add_argument("--key")
+    parser.add_argument("--duration", type=int)
     args = parser.parse_args()
     token = Path(args.token_file).read_text().strip()
     block = secrets.token_bytes(65536)
@@ -69,7 +71,10 @@ def main():
     server = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print("READY", flush=True)
-    sys.stdin.buffer.read()
+    if args.duration:
+        time.sleep(args.duration)
+    else:
+        sys.stdin.buffer.read()
     server.shutdown()
     server.server_close()
 

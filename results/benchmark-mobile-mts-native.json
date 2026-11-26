@@ -1,0 +1,70 @@
+{
+    "started_utc": "2026-11-26T12:08:04.483252+00:00",
+    "mode": "socks",
+    "network": "Mobile MTS, Moscow; phone tethering via Wi-Fi; user-reported operator",
+    "client": "Official Xray 26.11.9 native Windows amd64; release archive SHA-256 verified against GitHub release asset digest",
+    "route": "Verified physical Wi-Fi /32 to VPS; HAPP remains active for other destinations",
+    "endpoint_startup_verified": true,
+    "interpretation": "Diagnostic failure series, not a successful throughput or capacity benchmark; zero Mbps counts completed payload only",
+    "endpoint": "https://191.44.66.88:80",
+    "connection_reuse": true,
+    "complete": true,
+    "payload_bytes": 4194304,
+    "phase_seconds_target": 3,
+    "idle_http_request_latency": {
+        "requests": 3,
+        "errors": 0,
+        "p50_ms": 63.000000023748726,
+        "p95_ms": 311.9999999762513
+    },
+    "phases": [
+        {
+            "direction": "download",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T12:08:14.695250+00:00",
+            "elapsed_seconds": 10.203000000037719,
+            "bytes": 0,
+            "mbps": 0.0,
+            "requests": 1,
+            "errors": 1,
+            "failures": [
+                {
+                    "ok": false,
+                    "diagnostic": "TimeoutError",
+                    "partial_download_bytes": 0
+                }
+            ],
+            "loaded_http_request_latency": {
+                "requests": 1,
+                "errors": 1,
+                "p50_ms": null,
+                "p95_ms": null
+            }
+        },
+        {
+            "direction": "upload",
+            "streams": 1,
+            "repeat": 1,
+            "finished_utc": "2026-11-26T12:08:27.037621+00:00",
+            "elapsed_seconds": 11.327999999979511,
+            "bytes": 0,
+            "mbps": 0.0,
+            "requests": 1,
+            "errors": 1,
+            "failures": [
+                {
+                    "ok": false,
+                    "diagnostic": "TimeoutError",
+                    "partial_download_bytes": 0
+                }
+            ],
+            "loaded_http_request_latency": {
+                "requests": 4,
+                "errors": 1,
+                "p50_ms": 63.000000023748726,
+                "p95_ms": 327.9999999795109
+            }
+        }
+    ]
+}
