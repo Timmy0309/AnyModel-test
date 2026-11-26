@@ -6,6 +6,8 @@
 
 VLESS + REALITY + Vision / TCP, Xray-core 26.11.9. VPS `191.44.66.88:443`, FitServer, заказ «Нидерланды Rx1». Физическое размещение независимо не проверялось. Ubuntu 22.04 x86-64, 1 vCPU, 957 MiB RAM по ОС, диск 15 GB. Docker Engine 29.10.1, Compose 5.8.0.
 
+По [RIPEstat](https://stat.ripe.net/data/network-info/data.json?resource=191.44.66.88) на дату проверки анонсируется префикс `191.44.66.0/24`, origin AS217987. [Снимок](results/vps-network.json). Это описание BGP, а не доказательство страны размещения. Выбор хостера уложился в бюджет; связь оценивалась измерениями, без обещания устойчивости ASN/IP к будущим блокировкам.
+
 Образ Xray закреплён по digest в [versions.json](config/versions.json). [README](README.md) описывает запуск с чистой Ubuntu за две команды. Контейнер работает от UID 65532, без capabilities, с read-only root FS, лимитом памяти 256 MiB, pids 128, nofile 65536 и ротацией логов. Приватные и служебные диапазоны назначения блокируются.
 
 Итоговый TLS-target — `www.microsoft.com:443`: с VPS проверены TLS 1.3, hostname сертификата и ALPN h2; через туннель передан полный файл. Target не считается универсальным. У CDN/fallback есть риск нежелательного relay; это ограничение рассмотрено в [решении о стеке](docs/decisions/0001-stack.md).
