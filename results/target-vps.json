@@ -1,0 +1,9 @@
+{
+    "timestamp_utc": "2026-11-26T10:57:42.848916+00:00",
+    "scope": "TLS target checked from purchased VPS",
+    "target": "ubuntu.com:443",
+    "peer_ip": "185.125.190.21",
+    "tls_version": "TLSv1.3",
+    "alpn": "h2",
+    "certificate_and_hostname_verified": true
+}
